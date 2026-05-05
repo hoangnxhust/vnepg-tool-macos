@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VNeGP Agent — Quản lý tải file đấu thầu</title>
+    <meta name="description" content="VNeGP Agent thay thế cho macOS — Quản lý tải file đính kèm từ hệ thống đấu thầu quốc gia muasamcong.mpi.gov.vn">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- App container -->
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#logo-grad)"/>
+                            <path d="M10 22V14L16 10L22 14V22L16 18L10 22Z" fill="white" opacity="0.9"/>
+                            <path d="M16 18L22 22V14L16 18Z" fill="white" opacity="0.6"/>
+                            <defs>
+                                <linearGradient id="logo-grad" x1="2" y1="2" x2="30" y2="30">
+                                    <stop stop-color="#6366f1"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>VNeGP Agent</h1>
+                        <span class="logo-subtitle">macOS Edition</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Đang kiểm tra...</span>
+                </div>
+                <button class="btn-icon" id="settingsBtn" title="Cài đặt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats cards -->
+        <section class="stats-grid">
+            <div class="stat-card stat-card-primary">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statTotal">0</span>
+                    <span class="stat-label">Tổng tải xuống</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card-success">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statSuccess">0</span>
+                    <span class="stat-label">Thành công</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card-error">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statErrors">0</span>
+                    <span class="stat-label">Lỗi</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card-info">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statSize">0 B</span>
+                    <span class="stat-label">Dung lượng</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+                            <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                        </svg>
+                        Lịch sử tải xuống
+                    </h2>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-ghost" id="openFolderBtn" title="Mở thư mục Downloads">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Mở thư mục
+                    </button>
+                    <button class="btn btn-ghost btn-danger" id="clearHistoryBtn" title="Xoá lịch sử">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Xoá lịch sử
+                    </button>
+                    <button class="btn btn-primary" id="refreshBtn" title="Làm mới">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                        Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Download list -->
+            <div class="download-list" id="downloadList">
+                <!-- Empty state -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <rect x="10" y="20" width="60" height="45" rx="6" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                            <path d="M10 32h60" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <circle cx="40" cy="50" r="8" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                            <path d="M40 46v8M36 50h8" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3>Chưa có file nào được tải</h3>
+                    <p>Hãy truy cập <a href="https://muasamcong.mpi.gov.vn" target="_blank" rel="noopener">muasamcong.mpi.gov.vn</a> và nhấn tải file.<br>Agent sẽ tự động nhận và tải file về máy.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <span id="uptimeDisplay">Thời gian chạy: —</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-port" id="portDisplay">Port: 1234</span>
+                <span class="footer-sep">•</span>
+                <span id="dirDisplay">~/Downloads/VNeGP</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Cài đặt</h3>
+                <button class="btn-icon modal-close" id="closeSettingsBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="downloadDirInput">Thư mục tải xuống</label>
+                    <div class="input-group">
+                        <input type="text" id="downloadDirInput" placeholder="~/Downloads/VNeGP">
+                        <button class="btn btn-primary" id="saveDirBtn">Lưu</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Thông tin hệ thống</label>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Port</span>
+                            <span class="info-value" id="infoPort">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Hệ điều hành</span>
+                            <span class="info-value" id="infoPlatform">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phiên bản</span>
+                            <span class="info-value" id="infoVersion">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Hướng dẫn sử dụng</label>
+                    <div class="help-text">
+                        <ol>
+                            <li>Đảm bảo server đang chạy (trạng thái <strong>xanh</strong> ở góc trên)</li>
+                            <li>Mở trình duyệt truy cập <a href="https://muasamcong.mpi.gov.vn" target="_blank">muasamcong.mpi.gov.vn</a></li>
+                            <li>Tìm gói thầu cần tải → vào tab <strong>Hồ sơ mời thầu</strong></li>
+                            <li>Nhấn vào tên file hoặc nút <strong>Tải tất cả file đính kèm</strong></li>
+                            <li>File sẽ được tải tự động vào thư mục đã cài đặt</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
